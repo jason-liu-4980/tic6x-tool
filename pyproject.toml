@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tic6x-tool"
+version = "0.1.0"
+description = "Static binary analysis, CFG/SPLOOP recovery, and IDA/Ghidra integration for TI C6000 ELF32"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "kojimako" }]
+requires-python = ">=3.10"
+dependencies = ["pyelftools>=0.29"]
+keywords = ["ti", "c6000", "c66x", "c674x", "c64x+", "dsp", "reverse-engineering", "ida", "ghidra"]
+
+[project.scripts]
+tic6x-tool = "tic6x_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tic6x_tool*"]
